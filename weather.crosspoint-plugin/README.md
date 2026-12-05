@@ -1,28 +1,16 @@
 # Weather
 
-Shows current conditions and a four-day forecast on the CrossPoint sleep
-screen. The image refreshes when the reader enters sleep.
+Show current, local weather conditions and a three-day forecast on CrossPoint's sleep screen.
 
 ## Set up
 
-Open the Weather settings in the CrossPoint web interface. Search for a city,
-select the matching result, and save it. Choose automatic, 12-hour, or 24-hour
-time, then choose Celsius or Fahrenheit. Automatic time format follows the
-selected city's country. Postal-code search is not supported.
+In the CrossPoint web interface, open the Weather settings, search for a city,
+select it, and save. Choose the time format and temperature unit, then put the
+reader to sleep to download the updated sleep image.
 
-For a manual install, copy the files listed in `manifest.json` from this folder
-into `/plugins/weather/` on the reader's SD card. Copy the files inside the
-`weather.crosspoint-plugin` folder, not the folder itself.
+Note: Make sure the reader is set up to show a sleep image and that any existing sleep image is backed up.
 
-The default location is Berlin. Settings are saved in this plugin's
-`config.json` file on the SD card. To use your own Worker, replace the complete
-`worker_url` value in that file with your Worker endpoint ending in
-`/weather.bmp`.
+## Attribution
 
-The plugin needs Wi-Fi when the sleep screen is refreshed. It sends the
-selected city and coordinates to the configured Worker, which requests the
-forecast from Open-Meteo. Open-Meteo's free API is for non-commercial use. See
-its [terms and privacy information](https://open-meteo.com/en/terms).
-
-Weather data is provided by [Open-Meteo](https://open-meteo.com/) and its
-weather-model providers under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Weather data is provided by Open-Meteo (https://open-meteo.com/) and its weather-model providers under
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).

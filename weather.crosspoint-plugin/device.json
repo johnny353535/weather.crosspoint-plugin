@@ -1,6 +1,6 @@
 {
   "title": "Weather",
-  "description": "Local weather on your sleep screen. Set your location in the plugin settings in your reader's web UI..",
+  "description": "Show current, local weather conditions and a three-day forecast on CrossPoint's sleep screen.",
   "config": {
     "file": "config.json"
   },

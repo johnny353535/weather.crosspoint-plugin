@@ -2,8 +2,8 @@
   "name": "weather",
   "title": "Weather",
   "mount": "settings",
-  "description": "Local weather on your sleep screen. Set your location in the plugin settings in your reader's web UI..",
-  "version": "0.1.0",
+  "description": "Show current, local weather conditions and a three-day forecast on CrossPoint's sleep screen.",
+  "version": "0.2.0",
   "files": [
     "manifest.json",
     "device.json",

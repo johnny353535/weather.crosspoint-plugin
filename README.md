@@ -1,32 +1,28 @@
 # Weather for CrossPoint
 
-Show current weather conditions and a three-day forecast on your CrossPoint sleep screen.
+Show current, local weather conditions and a three-day forecast on CrossPoint's sleep screen.
 
 ![Weather for CrossPoint running on an Xteink X4](./cover.jpg)
 
 ## Installation
 
-Install the plugin from Plugin Hub, or manually
+Install the plugin from [Plugin Hub](https://github.com/crosspoint-reader/crosspoint-plugin-hub), or manually
 copy the files listed in
 [`weather.crosspoint-plugin/manifest.json`](weather.crosspoint-plugin/manifest.json)
-into `/plugins/weather/` on the reader's SD card. Copy the listed files, not
-the enclosing folder.
+into `/plugins/weather/` on the reader's SD card.
+
+## Set up
 
 In the CrossPoint web interface, open the Weather settings, search for a city,
 select it, and save. Choose the time format and temperature unit, then put the
-reader to sleep to download the updated `/sleep.bmp`. Automatic time format
-follows the selected city's country.
+reader to sleep to download the updated sleep image.
 
-Make sure the reader is set up to show a sleep image.
-
-**Note:** The plugin replaces
-`/sleep.bmp` with its weather image whenever the sleep screen refreshes; back
-up your existing image if you may want to restore it later.
+**Note:** Make sure the reader is set up to show a sleep image and that any existing sleep image is backed up.
 
 ## Worker (optional)
 
 The plugin uses a hosted Worker by default. It requests forecasts from
-Open-Meteo and generates the sleep-screen BMP.
+Open-Meteo and generates the sleep-screen BMP based on a template svg file.
 
 To run your own Worker, from the repository root:
 
@@ -48,13 +44,12 @@ After deployment, change `worker_url` in the plugin's `config.json` on the SD
 card to your Worker endpoint ending in `/weather.bmp`. Keep the full path; the
 plugin appends the location and display settings to it.
 
-The reader sends the selected city's coordinates to the configured Worker,
-which forwards them to Open-Meteo. The Worker does not persist your location
-in a database or logs: query strings are redacted from logs, and invocation
-logs are not persisted. Cloudflare may temporarily cache the generated image
-for up to one hour. Open-Meteo says its troubleshooting logs may include
-coordinates and are deleted after 90 days; see its
-[privacy terms](https://open-meteo.com/en/terms).
+## Privacy
+
+The plugin's backend does not record your location or add it to logs, and it does not keep records of requests.
+Cloudflare may temporarily cache the generated image for up to one hour.
+Open-Meteo may include search text or coordinates in its troubleshooting logs for up to
+90 days; see its [privacy terms](https://open-meteo.com/en/terms).
 
 ## Attribution
 
@@ -63,9 +58,3 @@ weather-model providers under [CC BY 4.0](https://creativecommons.org/licenses/b
 The bundled Inter font is under the SIL Open Font License (see
 [`worker/src/Inter-LICENSE.txt`](worker/src/Inter-LICENSE.txt)); Lucide icons
 are under the ISC license.
-
-## TODO
-
-- Add locale-aware date and number formatting; keep interface language English
-  for now.
-- Explore a vertical dashboard layout.
