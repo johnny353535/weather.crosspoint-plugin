@@ -14,8 +14,8 @@ into `/plugins/weather/` on the reader's SD card.
 ## Set up
 
 In the CrossPoint web interface, open the Weather settings, search for a city,
-select it, and save. Choose the time format and temperature unit, then put the
-reader to sleep to download the updated sleep image.
+select it, and save. Choose the display layout, time format, and temperature
+unit, then put the reader to sleep to download the updated sleep image.
 
 **Note:** Make sure the reader is set up to show a sleep image and that any existing sleep image is backed up.
 

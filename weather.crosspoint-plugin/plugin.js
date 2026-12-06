@@ -18,6 +18,15 @@ CrossPoint.registerPlugin(async (container, api) => {
 		</div>
 		<p>Choose a result, then save it. The reader uses the saved location the next time it downloads the sleep screen.</p>
 		<div class="setting-row">
+			<span class="setting-name">Layout</span>
+			<span class="setting-control">
+				<select id="weather-layout" disabled>
+					<option value="horizontal">Horizontal</option>
+					<option value="vertical">Vertical</option>
+				</select>
+			</span>
+		</div>
+		<div class="setting-row">
 			<span class="setting-name">Time format</span>
 			<span class="setting-control">
 				<select id="weather-time-format" disabled>
@@ -44,6 +53,7 @@ CrossPoint.registerPlugin(async (container, api) => {
 	const results = container.querySelector('#weather-location-results');
 	const searchButton = container.querySelector('#weather-location-search');
 	const saveButton = container.querySelector('#weather-location-save');
+	const layout = container.querySelector('#weather-layout');
 	const temperatureUnit = container.querySelector('#weather-temperature-unit');
 	const timeFormat = container.querySelector('#weather-time-format');
 	let selectedPlace = null;
@@ -192,6 +202,22 @@ CrossPoint.registerPlugin(async (container, api) => {
 		}
 	});
 
+	layout.addEventListener('change', async () => {
+		const previousLayout = savedConfig.layout === 'vertical' ? 'vertical' : 'horizontal';
+		const config = {
+			...savedConfig,
+			layout: layout.value,
+		};
+		try {
+			await api.writeFile(configPath, btoa(JSON.stringify(config)));
+			savedConfig = config;
+			setStatus('Layout saved. It will appear after the next sleep-screen download.');
+		} catch (error) {
+			layout.value = previousLayout;
+			setStatus('Could not save the layout: ' + error.message);
+		}
+	});
+
 	const saved = await loadConfig();
 	savedConfig = saved || {};
 	let configMigrationFailed = false;
@@ -208,6 +234,10 @@ CrossPoint.registerPlugin(async (container, api) => {
 		savedConfig.worker_url = defaultWorkerUrl;
 		configChanged = true;
 	}
+	if (savedConfig.layout !== 'horizontal' && savedConfig.layout !== 'vertical') {
+		savedConfig.layout = 'horizontal';
+		configChanged = true;
+	}
 	if (configChanged) {
 		try {
 			await api.writeFile(configPath, btoa(JSON.stringify(savedConfig)));
@@ -219,8 +249,10 @@ CrossPoint.registerPlugin(async (container, api) => {
 	temperatureUnit.disabled = false;
 	timeFormat.value = ['12h', '24h'].includes(savedConfig.time_format) ? savedConfig.time_format : 'auto';
 	timeFormat.disabled = false;
+	layout.value = savedConfig.layout;
+	layout.disabled = false;
 	if (configMigrationFailed) {
-		setStatus('Could not update config.json on the SD card. Your saved city may not be used until the config is updated.');
+		setStatus('Could not update config.json on the SD card. Your saved settings may not be used until the config is updated.');
 	} else if (saved && Number.isFinite(Number(saved.latitude)) && Number.isFinite(Number(saved.longitude))) {
 		setStatus('Current location: ' + decodeLocation(savedConfig.city || 'Berlin') + '. Search below to change it.');
 	} else {

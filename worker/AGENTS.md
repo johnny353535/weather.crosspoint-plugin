@@ -1,5 +1,9 @@
 # Cloudflare Workers
 
+## Editing rules
+
+- Follow the repository-level `AGENTS.md`: consult the user before implementing changes, keep approved diffs minimal, preserve existing formatting, and never edit SVG files. If an SVG change is needed, explain it and let the user make it in Figma.
+
 STOP. Your knowledge of Cloudflare Workers APIs and limits may be outdated. Always retrieve current documentation before any Workers, KV, R2, D1, Durable Objects, Queues, Vectorize, AI, or Agents SDK task.
 
 ## Docs
