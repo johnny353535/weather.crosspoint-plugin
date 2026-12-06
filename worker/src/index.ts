@@ -24,8 +24,8 @@ const HEIGHT = 800;
 const ROW_BYTES = WIDTH / 8;
 const DEFAULT_LOCATION = { latitude: 52.52, longitude: 13.405, name: 'Berlin' };
 const HOURLY_FORECAST_COUNT = 4;
-const HOURLY_ICON_POSITIONS: Array<[number, number]> = [[385.5, 156], [492, 156], [598.5, 156], [704, 156]];
-const HOURLY_COLUMN_CENTERS = [409.5, 516, 622.5, 728];
+const HOURLY_ICON_POSITIONS: Array<[number, number]> = [[351.5, 156], [469.5, 156], [587.5, 156], [705, 156]];
+const HOURLY_COLUMN_CENTERS = [375.5, 493.5, 611.5, 729];
 
 type RecordValue = Record<string, unknown>;
 
@@ -268,7 +268,7 @@ function selectWeatherIcon(weatherCode: number, isDay: boolean): string {
 	return cloud;
 }
 
-function placeWeatherIcon(icon: string, x: number, y: number, size: number): string {
+function placeWeatherIcon(icon: string, x: number, y: number, size: number, strokeWidth: number): string {
 	const cleanIcon = icon.replace(/<!--[\s\S]*?-->/g, '');
 	const openingTagEnd = cleanIcon.indexOf('>');
 	const closingTagStart = cleanIcon.lastIndexOf('</svg>');
@@ -278,7 +278,8 @@ function placeWeatherIcon(icon: string, x: number, y: number, size: number): str
 	const iconContents = cleanIcon
 		.slice(openingTagEnd + 1, closingTagStart)
 		.replace(/\n/g, '');
-	return `<g transform="translate(${x} ${y}) scale(${size / 24})" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${iconContents}</g>`;
+	const sourceStrokeWidth = strokeWidth * 24 / size;
+	return `<g transform="translate(${x} ${y}) scale(${size / 24})" fill="none" stroke="black" stroke-width="${sourceStrokeWidth}" stroke-linecap="round" stroke-linejoin="round">${iconContents}</g>`;
 }
 
 function insertWeatherIcons(
@@ -287,24 +288,24 @@ function insertWeatherIcons(
 	hourly: Array<{ weatherCode: number; isDay: boolean }>,
 	daily: Array<{ weatherCode: number; isDay: boolean }>,
 ): string {
-	const dailyPositions = [[620, 334], [620, 374], [620, 414]];
+	const dailyPositions = [[595, 340], [595, 380], [595, 420]];
 	if (hourly.length !== HOURLY_ICON_POSITIONS.length || daily.length !== dailyPositions.length) {
 		throw new Error('weather icon positions do not match the data template');
 	}
 
 	const icons: Array<[string, string]> = [
-		['icon-location', placeWeatherIcon(navigation, 736, 40, 24)],
-		['icon-hour-now', placeWeatherIcon(selectWeatherIcon(weather.current.weatherCode, weather.current.isDay), 40, 156, 48)],
+		['icon-location', placeWeatherIcon(navigation, 736, 40, 24, 2)],
+		['icon-hour-now', placeWeatherIcon(selectWeatherIcon(weather.current.weatherCode, weather.current.isDay), 32, 156, 48, 4)],
 		...hourly.map((forecast, index) => [
 			`icon-hour-${index + 1}`,
-			placeWeatherIcon(selectWeatherIcon(forecast.weatherCode, forecast.isDay), HOURLY_ICON_POSITIONS[index][0], HOURLY_ICON_POSITIONS[index][1], 48),
+			placeWeatherIcon(selectWeatherIcon(forecast.weatherCode, forecast.isDay), HOURLY_ICON_POSITIONS[index][0], HOURLY_ICON_POSITIONS[index][1], 48, 4),
 		] as [string, string]),
-		['icon-umbrella', placeWeatherIcon(umbrella, 83, 322, 24)],
-		['icon-sunrise', placeWeatherIcon(sunrise, 225, 322, 24)],
-		['icon-sunset', placeWeatherIcon(sunset, 367, 322, 24)],
+		['umbrella', placeWeatherIcon(umbrella, 77, 322, 28, 3)],
+		['sunrise', placeWeatherIcon(sunrise, 227, 322, 28, 3)],
+		['sunset', placeWeatherIcon(sunset, 377, 322, 28, 3)],
 		...daily.map((forecast, index) => [
 			`icon-forecast-${index + 1}`,
-			placeWeatherIcon(selectWeatherIcon(forecast.weatherCode, forecast.isDay), dailyPositions[index][0], dailyPositions[index][1], 24),
+			placeWeatherIcon(selectWeatherIcon(forecast.weatherCode, forecast.isDay), dailyPositions[index][0], dailyPositions[index][1], 28, 3),
 		] as [string, string]),
 	];
 
