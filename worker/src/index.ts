@@ -246,26 +246,10 @@ function replaceTextById(svg: string, id: string, value: string, alignX?: number
 	return `${svg.slice(0, openingTag.index)}${element}${svg.slice(contentEnd + '</text>'.length)}`;
 }
 
-function replaceGroupContentsById(svg: string, id: string, contents: string): string {
-	const openingTagPattern = new RegExp(`<g\\b[^>]*\\bid="${escapeRegExp(id)}"[^>]*>`);
-	const openingTag = openingTagPattern.exec(svg);
-	if (!openingTag || openingTag.index === undefined) {
-		throw new Error(`weather.svg is missing icon group #${id}`);
-	}
-
-	const groupTokens = /<g\b[^>]*>|<\/g>/g;
-	groupTokens.lastIndex = openingTag.index + openingTag[0].length;
-	let depth = 1;
-	let token: RegExpExecArray | null;
-	while ((token = groupTokens.exec(svg))) {
-		if (token[0].startsWith('</')) depth--;
-		else if (!token[0].endsWith('/>')) depth++;
-		if (depth === 0) {
-			const closingTagStart = groupTokens.lastIndex - token[0].length;
-			return `${svg.slice(0, openingTag.index + openingTag[0].length)}${contents}${svg.slice(closingTagStart)}`;
-		}
-	}
-	throw new Error(`weather.svg icon group #${id} is not closed`);
+function replaceIconPathById(svg: string, id: string, icon: string): string {
+	const pathPattern = new RegExp(`<path\\b(?=[^>]*\\bid="${escapeRegExp(id)}")[^>]*/>`);
+	if (!pathPattern.test(svg)) throw new Error(`weather.svg is missing icon path #${id}`);
+	return svg.replace(pathPattern, icon);
 }
 
 function selectWeatherIcon(weatherCode: number, isDay: boolean): string {
@@ -324,7 +308,7 @@ function insertWeatherIcons(
 		] as [string, string]),
 	];
 
-	return icons.reduce((result, [id, icon]) => replaceGroupContentsById(result, id, icon), svg);
+	return icons.reduce((result, [id, icon]) => replaceIconPathById(result, id, icon), svg);
 }
 
 function rotateLandscapeSvgToPortrait(svg: string): string {
@@ -373,12 +357,9 @@ function renderSvg(weather: WeatherData, locationName: string, timeFormat: TimeF
 		['hour-now', formatHour(weather.current.time, timeFormat, countryCode)],
 		['text-hour-now', formatTemperature(weather.current.temperature)],
 		['text-high-low', `H: ${formatTemperature(weather.daily.maximumTemperature[0])} L: ${formatTemperature(weather.daily.minimumTemperature[0])}`],
-		['chance-of-rain', `${Math.round(weather.hourly.precipitationProbability[currentHourIndex])}%`, 95],
-		['chance-of-rain-title', 'RAIN', 95],
-		['sunrise-time', formatHour(weather.daily.sunrise[0], timeFormat, countryCode), 237],
-		['sunrise-title', 'SUNRISE', 237],
-		['sunset-time', formatHour(weather.daily.sunset[0], timeFormat, countryCode), 379],
-		['sunset-title', 'SUNSET', 379],
+		['chance-of-rain', `${Math.round(weather.hourly.precipitationProbability[currentHourIndex])}%`, 91],
+		['sunrise-time', formatHour(weather.daily.sunrise[0], timeFormat, countryCode), 241],
+		['sunset-time', formatHour(weather.daily.sunset[0], timeFormat, countryCode), 391],
 	];
 	for (let index = 0; index < hourly.length; index++) {
 		textReplacements.push([`hour-${index + 1}`, hourly[index].time, HOURLY_COLUMN_CENTERS[index]]);
