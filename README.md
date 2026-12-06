@@ -19,6 +19,16 @@ unit, then put the reader to sleep to download the updated sleep image.
 
 **Note:** Make sure the reader is set up to show a sleep image and that any existing sleep image is backed up.
 
+## Examples
+
+Horizontal layout
+
+![Horizontal layout](./example-horizontal.png)
+
+Vertical layout
+
+![Vertical layout](./example-vertical.png)
+
 ## Worker (optional)
 
 The plugin uses a hosted Worker by default. It requests forecasts from
