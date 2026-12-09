@@ -15,7 +15,8 @@ import navigation from 'lucide-static/icons/navigation.svg';
 import moon from 'lucide-static/icons/moon.svg';
 import sun from 'lucide-static/icons/sun.svg';
 import sunrise from 'lucide-static/icons/sunrise.svg';
-import svgTemplate from './weather.svg';
+import horizontalSvgTemplate from './weather-horizontal.svg';
+import verticalSvgTemplate from './weather-vertical.svg';
 import sunset from 'lucide-static/icons/sunset.svg';
 import umbrella from 'lucide-static/icons/umbrella.svg';
 
@@ -24,8 +25,55 @@ const HEIGHT = 800;
 const ROW_BYTES = WIDTH / 8;
 const DEFAULT_LOCATION = { latitude: 52.52, longitude: 13.405, name: 'Berlin' };
 const HOURLY_FORECAST_COUNT = 4;
-const HOURLY_ICON_POSITIONS: Array<[number, number]> = [[385.5, 156], [492, 156], [598.5, 156], [704, 156]];
-const HOURLY_COLUMN_CENTERS = [409.5, 516, 622.5, 728];
+
+type LayoutName = 'horizontal' | 'vertical';
+type Point = [number, number];
+
+interface WeatherLayout {
+	template: string;
+	rotateToPortrait: boolean;
+	cityAnchorX: number;
+	rainCenterX: number;
+	sunriseCenterX: number;
+	sunsetCenterX: number;
+	hourlyColumnCenters: number[];
+	locationIcon: Point;
+	currentIcon: Point;
+	hourlyIcons: Point[];
+	cardIcons: { umbrella: Point; sunrise: Point; sunset: Point };
+	dailyIcons: Point[];
+}
+
+const LAYOUTS: Record<LayoutName, WeatherLayout> = {
+	horizontal: {
+		template: horizontalSvgTemplate,
+		rotateToPortrait: true,
+		cityAnchorX: 730,
+		rainCenterX: 91,
+		sunriseCenterX: 241,
+		sunsetCenterX: 391,
+		hourlyColumnCenters: [375.5, 493.5, 611.5, 729],
+		locationIcon: [746, 34],
+		currentIcon: [32, 156],
+		hourlyIcons: [[351.5, 156], [469.5, 156], [587.5, 156], [705, 156]],
+		cardIcons: { umbrella: [77, 322], sunrise: [227, 322], sunset: [377, 322] },
+		dailyIcons: [[595, 340], [595, 380], [595, 420]],
+	},
+	vertical: {
+		template: verticalSvgTemplate,
+		rotateToPortrait: false,
+		cityAnchorX: 410,
+		rainCenterX: 91,
+		sunriseCenterX: 240,
+		sunsetCenterX: 389,
+		hourlyColumnCenters: [71.5, 184, 296.5, 409],
+		locationIcon: [426, 34],
+		currentIcon: [32, 131.667],
+		hourlyIcons: [[47.5, 501.667], [160, 501.667], [272.5, 501.667], [385, 501.667]],
+		cardIcons: { umbrella: [77, 273.333], sunrise: [226, 273.333], sunset: [375, 273.333] },
+		dailyIcons: [[108, 652], [108, 696], [108, 740]],
+	},
+};
 
 type RecordValue = Record<string, unknown>;
 
@@ -180,12 +228,12 @@ function formatHour(value: string, timeFormat: TimeFormat, countryCode: string, 
 	return compactTime.replace(/\s+([ap]m)$/i, (_match, period: string) => ` ${period.toLowerCase()}`);
 }
 
-function formatDate(value: string): string {
+function formatDate(value: string, layout: LayoutName): string {
 	return new Intl.DateTimeFormat('en-US', {
 		day: 'numeric',
-		month: 'long',
+		month: layout === 'horizontal' ? 'long' : 'short',
 		timeZone: 'UTC',
-		weekday: 'long',
+		weekday: layout === 'horizontal' ? 'long' : 'short',
 	}).format(new Date(`${value}T12:00:00Z`));
 }
 
@@ -268,7 +316,7 @@ function selectWeatherIcon(weatherCode: number, isDay: boolean): string {
 	return cloud;
 }
 
-function placeWeatherIcon(icon: string, x: number, y: number, size: number): string {
+function placeWeatherIcon(icon: string, x: number, y: number, size: number, strokeWidth: number): string {
 	const cleanIcon = icon.replace(/<!--[\s\S]*?-->/g, '');
 	const openingTagEnd = cleanIcon.indexOf('>');
 	const closingTagStart = cleanIcon.lastIndexOf('</svg>');
@@ -278,7 +326,8 @@ function placeWeatherIcon(icon: string, x: number, y: number, size: number): str
 	const iconContents = cleanIcon
 		.slice(openingTagEnd + 1, closingTagStart)
 		.replace(/\n/g, '');
-	return `<g transform="translate(${x} ${y}) scale(${size / 24})" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${iconContents}</g>`;
+	const sourceStrokeWidth = strokeWidth * 24 / size;
+	return `<g transform="translate(${x} ${y}) scale(${size / 24})" fill="none" stroke="black" stroke-width="${sourceStrokeWidth}" stroke-linecap="round" stroke-linejoin="round">${iconContents}</g>`;
 }
 
 function insertWeatherIcons(
@@ -286,25 +335,25 @@ function insertWeatherIcons(
 	weather: WeatherData,
 	hourly: Array<{ weatherCode: number; isDay: boolean }>,
 	daily: Array<{ weatherCode: number; isDay: boolean }>,
+	layout: WeatherLayout,
 ): string {
-	const dailyPositions = [[620, 334], [620, 374], [620, 414]];
-	if (hourly.length !== HOURLY_ICON_POSITIONS.length || daily.length !== dailyPositions.length) {
+	if (hourly.length !== layout.hourlyIcons.length || daily.length !== layout.dailyIcons.length) {
 		throw new Error('weather icon positions do not match the data template');
 	}
 
 	const icons: Array<[string, string]> = [
-		['icon-location', placeWeatherIcon(navigation, 736, 40, 24)],
-		['icon-hour-now', placeWeatherIcon(selectWeatherIcon(weather.current.weatherCode, weather.current.isDay), 40, 156, 48)],
+		['icon-location', placeWeatherIcon(navigation, ...layout.locationIcon, 24, 3)],
+		['icon-hour-now', placeWeatherIcon(selectWeatherIcon(weather.current.weatherCode, weather.current.isDay), ...layout.currentIcon, 48, 4)],
 		...hourly.map((forecast, index) => [
 			`icon-hour-${index + 1}`,
-			placeWeatherIcon(selectWeatherIcon(forecast.weatherCode, forecast.isDay), HOURLY_ICON_POSITIONS[index][0], HOURLY_ICON_POSITIONS[index][1], 48),
+			placeWeatherIcon(selectWeatherIcon(forecast.weatherCode, forecast.isDay), ...layout.hourlyIcons[index], 48, 4),
 		] as [string, string]),
-		['icon-umbrella', placeWeatherIcon(umbrella, 83, 322, 24)],
-		['icon-sunrise', placeWeatherIcon(sunrise, 225, 322, 24)],
-		['icon-sunset', placeWeatherIcon(sunset, 367, 322, 24)],
+		['umbrella', placeWeatherIcon(umbrella, ...layout.cardIcons.umbrella, 28, 3)],
+		['sunrise', placeWeatherIcon(sunrise, ...layout.cardIcons.sunrise, 28, 3)],
+		['sunset', placeWeatherIcon(sunset, ...layout.cardIcons.sunset, 28, 3)],
 		...daily.map((forecast, index) => [
 			`icon-forecast-${index + 1}`,
-			placeWeatherIcon(selectWeatherIcon(forecast.weatherCode, forecast.isDay), dailyPositions[index][0], dailyPositions[index][1], 24),
+			placeWeatherIcon(selectWeatherIcon(forecast.weatherCode, forecast.isDay), ...layout.dailyIcons[index], 28, 3),
 		] as [string, string]),
 	];
 
@@ -332,7 +381,8 @@ function rotateLandscapeSvgToPortrait(svg: string): string {
 	return `${portraitTag}${defs}<g transform="matrix(0 1 -1 0 480 0)">${content}</g></svg>`;
 }
 
-function renderSvg(weather: WeatherData, locationName: string, timeFormat: TimeFormat, countryCode: string): string {
+function renderSvg(weather: WeatherData, locationName: string, timeFormat: TimeFormat, countryCode: string, layoutName: LayoutName): string {
+	const layout = LAYOUTS[layoutName];
 	const currentHourIndex = findCurrentHourIndex(weather.current.time, weather.hourly.time);
 	const hourly = Array.from({ length: HOURLY_FORECAST_COUNT }, (_, index) => {
 		const hourIndex = Math.min(currentHourIndex + index + 1, weather.hourly.time.length - 1);
@@ -352,29 +402,30 @@ function renderSvg(weather: WeatherData, locationName: string, timeFormat: TimeF
 	}));
 
 	const textReplacements: Array<[string, string, number?, string?]> = [
-		['text-date', formatDate(weather.daily.time[0])],
-		['text-city', locationName, 730, 'end'],
+		['text-date', formatDate(weather.daily.time[0], layoutName)],
+		['text-city', locationName, layout.cityAnchorX, 'end'],
 		['hour-now', formatHour(weather.current.time, timeFormat, countryCode)],
 		['text-hour-now', formatTemperature(weather.current.temperature)],
 		['text-high-low', `H: ${formatTemperature(weather.daily.maximumTemperature[0])} L: ${formatTemperature(weather.daily.minimumTemperature[0])}`],
-		['chance-of-rain', `${Math.round(weather.hourly.precipitationProbability[currentHourIndex])}%`, 91],
-		['sunrise-time', formatHour(weather.daily.sunrise[0], timeFormat, countryCode), 241],
-		['sunset-time', formatHour(weather.daily.sunset[0], timeFormat, countryCode), 391],
+		['chance-of-rain', `${Math.round(weather.hourly.precipitationProbability[currentHourIndex])}%`, layout.rainCenterX],
+		['sunrise-time', formatHour(weather.daily.sunrise[0], timeFormat, countryCode), layout.sunriseCenterX],
+		['sunset-time', formatHour(weather.daily.sunset[0], timeFormat, countryCode), layout.sunsetCenterX],
 	];
 	for (let index = 0; index < hourly.length; index++) {
-		textReplacements.push([`hour-${index + 1}`, hourly[index].time, HOURLY_COLUMN_CENTERS[index]]);
-		textReplacements.push([`temperature-hour-${index + 1}`, hourly[index].temperature, HOURLY_COLUMN_CENTERS[index]]);
+		textReplacements.push([`hour-${index + 1}`, hourly[index].time, layout.hourlyColumnCenters[index]]);
+		textReplacements.push([`temperature-hour-${index + 1}`, hourly[index].temperature, layout.hourlyColumnCenters[index]]);
 	}
 	for (let index = 0; index < daily.length; index++) {
 		textReplacements.push([`day-forecast-${index + 1}`, daily[index].day]);
-		textReplacements.push([`high-low-forecast-${index + 1}`, `${daily[index].maximum}° / ${daily[index].minimum}°`]);
+		textReplacements.push([`high-low-forecast-${index + 1}`, `${daily[index].maximum}°/${daily[index].minimum}°`]);
 	}
 
 	const renderedSvg = textReplacements.reduce(
 		(svg, [id, value, alignX, anchor]) => replaceTextById(svg, id, value, alignX, anchor),
-		svgTemplate,
+		layout.template,
 	);
-	return rotateLandscapeSvgToPortrait(insertWeatherIcons(renderedSvg, weather, hourly, daily));
+	const renderedLayout = insertWeatherIcons(renderedSvg, weather, hourly, daily, layout);
+	return layout.rotateToPortrait ? rotateLandscapeSvgToPortrait(renderedLayout) : renderedLayout;
 }
 
 function createBmp(pixels: Uint8Array, width: number, height: number): ArrayBuffer {
@@ -424,9 +475,9 @@ function createBmp(pixels: Uint8Array, width: number, height: number): ArrayBuff
 	return buffer;
 }
 
-async function createWeatherBmp(weather: WeatherData, locationName: string, timeFormat: TimeFormat, countryCode: string): Promise<ArrayBuffer> {
+async function createWeatherBmp(weather: WeatherData, locationName: string, timeFormat: TimeFormat, countryCode: string, layout: LayoutName): Promise<ArrayBuffer> {
 	await initializeWasm();
-	const renderer = new Resvg(renderSvg(weather, locationName, timeFormat, countryCode), {
+	const renderer = new Resvg(renderSvg(weather, locationName, timeFormat, countryCode, layout), {
 		background: '#ffffff',
 		fitTo: { mode: 'original' },
 		font: {
@@ -496,8 +547,10 @@ export default {
 			const timeFormat: TimeFormat = requestedTimeFormat === '12h' || requestedTimeFormat === '24h' ? requestedTimeFormat : 'auto';
 			const requestedCountryCode = url.searchParams.get('country_code')?.trim().toUpperCase() ?? 'GB';
 			const countryCode = /^[A-Z]{2}$/.test(requestedCountryCode) ? requestedCountryCode : 'GB';
+			const requestedLayout = url.searchParams.get('layout')?.trim().toLowerCase();
+			const layout: LayoutName = requestedLayout === 'vertical' ? 'vertical' : 'horizontal';
 			const weather = await fetchWeather(latitude, longitude, temperatureUnit);
-			const bmp = await createWeatherBmp(weather, locationName, timeFormat, countryCode);
+			const bmp = await createWeatherBmp(weather, locationName, timeFormat, countryCode, layout);
 			return new Response(bmp, {
 				headers: {
 					'Cache-Control': 'no-store',

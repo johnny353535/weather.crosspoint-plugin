@@ -1,0 +1,88 @@
+<svg width="480" height="800" viewBox="0 0 480 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="480" height="800" fill="#1E1E1E"/>
+<g id="v-next-vertical">
+<rect width="480" height="800" fill="white"/>
+<g id="Date">
+<text id="text-date" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="32" y="56.1818">Wed, Aug 23</tspan></text>
+<g id="Frame 16">
+<text id="text-city" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="342.234" y="56.1818">Berlin</tspan></text>
+<path id="icon-location" d="M428 45.4737L448 36L438.526 56L436.421 47.5789L428 45.4737Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</g>
+<g id="Frame 17">
+<text id="hour-now" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="32" y="111.848">13:15</tspan></text>
+<g id="Frame 18">
+<path id="icon-hour-now" d="M55.9988 131.667V136.467M39.0299 138.699L42.4141 142.083M75.1998 155.667H80M72.9676 138.699L69.5835 142.083M65.4721 157.227C65.7674 155.437 65.55 153.601 64.8449 151.93C64.1398 150.26 62.9759 148.823 61.4879 147.786C59.9999 146.75 58.2487 146.156 56.4371 146.073C54.6255 145.99 52.8275 146.423 51.2513 147.319M58.3989 179.667H43.9982C41.7276 179.666 39.5037 179.022 37.5849 177.808C35.666 176.594 34.1309 174.861 33.1578 172.809C32.1848 170.758 31.8137 168.472 32.0877 166.219C32.3617 163.965 33.2695 161.835 34.7058 160.076C36.142 158.318 38.0477 157.003 40.2015 156.284C42.3553 155.565 44.6688 155.472 46.8734 156.016C49.0779 156.559 51.0831 157.717 52.6559 159.354C54.2287 160.992 55.3046 163.042 55.7588 165.267H58.3989C60.3086 165.267 62.14 166.025 63.4903 167.375C64.8407 168.726 65.5993 170.557 65.5993 172.467C65.5993 174.376 64.8407 176.208 63.4903 177.558C62.14 178.908 60.3086 179.667 58.3989 179.667Z" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<text id="text-hour-now" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="64" letter-spacing="0em"><tspan x="92" y="178.939">23&#xb0;</tspan></text>
+</g>
+<text id="text-high-low" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="32" y="219.848">H: 24&#xb0; L: 19&#xb0;</tspan></text>
+</g>
+<g id="Frame 9">
+<g id="Frame 17_2">
+<rect x="32" y="251.333" width="118" height="148" rx="12" stroke="black" stroke-width="2" stroke-miterlimit="16"/>
+<path id="umbrella" d="M90.9993 288.733V298.533C90.9993 299.276 91.2943 299.988 91.8194 300.513C92.3445 301.038 93.0567 301.333 93.7994 301.333C94.542 301.333 95.2542 301.038 95.7793 300.513C96.3044 299.988 96.5994 299.276 96.5994 298.533M90.9993 273.333V276.133M103.588 288.733C103.806 288.735 104.021 288.686 104.216 288.59C104.412 288.495 104.582 288.355 104.714 288.182C104.846 288.008 104.935 287.807 104.976 287.593C105.016 287.379 105.006 287.159 104.946 286.95C104.152 283.854 102.351 281.111 99.8259 279.152C97.3009 277.193 94.1959 276.129 91 276.129C87.8041 276.129 84.6991 277.193 82.1741 279.152C79.6491 281.111 77.8476 283.854 77.0536 286.95C76.9943 287.158 76.984 287.377 77.0237 287.59C77.0634 287.803 77.1519 288.004 77.2823 288.176C77.4127 288.349 77.5814 288.49 77.7752 288.586C77.969 288.683 78.1825 288.733 78.399 288.733H103.588Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<text id="chance-of-rain" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="61.1543" y="337.515">20%</tspan></text>
+<text id="RAIN" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="24" font-weight="600" letter-spacing="0em"><tspan x="62.3242" y="374.061">RAIN</tspan></text>
+</g>
+<g id="Frame 16_2">
+<rect x="181" y="251.333" width="118" height="148" rx="12" stroke="black" stroke-width="2" stroke-miterlimit="16"/>
+<path id="sunrise" d="M240 273.333V284.533M245.6 278.933L240 273.333L234.4 278.933M230.102 285.835L232.076 287.809M226 295.733H228.8M251.2 295.733H254M249.898 285.835L247.924 287.809M254 301.333H226M245.6 295.733C245.6 294.248 245.01 292.824 243.96 291.774C242.91 290.723 241.485 290.133 240 290.133C238.515 290.133 237.09 290.723 236.04 291.774C234.99 292.824 234.4 294.248 234.4 295.733" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<text id="sunrise-time" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="199.121" y="337.515">08:34</tspan></text>
+<text id="SUNRISE" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="24" font-weight="600" letter-spacing="0em"><tspan x="188.332" y="374.061">SUNRISE</tspan></text>
+</g>
+<g id="Frame 15">
+<rect x="330" y="251.333" width="118" height="148" rx="12" stroke="black" stroke-width="2" stroke-miterlimit="16"/>
+<path id="sunset" d="M389 284.533V273.333M383.4 278.933L389 284.533L394.6 278.933M379.102 285.835L381.076 287.809M375 295.733H377.8M400.2 295.733H403M398.898 285.835L396.924 287.809M403 301.333H375M394.6 295.733C394.6 294.248 394.01 292.824 392.96 291.774C391.91 290.723 390.485 290.133 389 290.133C387.515 290.133 386.09 290.723 385.04 291.774C383.99 292.824 383.4 294.248 383.4 295.733" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<text id="sunset-time" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="351.061" y="337.515">21:03</tspan></text>
+<text id="SUNSET" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="24" font-weight="600" letter-spacing="0em"><tspan x="340.508" y="374.061">SUNSET</tspan></text>
+</g>
+</g>
+<g id="Frame 26">
+<rect x="32.75" y="427.75" width="414.5" height="1.5" stroke="black" stroke-width="1.5"/>
+</g>
+<g id="Frame 9_2">
+<g id="Frame 14">
+<text id="hour-1" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="32.2129" y="481.848">14:00</tspan></text>
+<path id="icon-hour-1" d="M70.9988 501.667V506.467M54.0299 508.699L57.4141 512.083M90.1998 525.667H95M87.9676 508.699L84.5835 512.083M80.4721 527.227C80.7674 525.437 80.55 523.601 79.8449 521.93C79.1398 520.26 77.9759 518.823 76.4879 517.786C74.9999 516.75 73.2487 516.156 71.4371 516.073C69.6255 515.99 67.8275 516.423 66.2513 517.319M73.3989 549.667H58.9982C56.7276 549.666 54.5037 549.022 52.5849 547.808C50.666 546.594 49.1309 544.861 48.1578 542.809C47.1848 540.758 46.8137 538.472 47.0877 536.219C47.3617 533.965 48.2695 531.835 49.7058 530.076C51.142 528.318 53.0477 527.003 55.2015 526.284C57.3553 525.565 59.6688 525.472 61.8734 526.016C64.0779 526.559 66.0831 527.717 67.6559 529.354C69.2287 530.992 70.3046 533.042 70.7588 535.267H73.3989C75.3086 535.267 77.14 536.025 78.4903 537.375C79.8407 538.726 80.5993 540.557 80.5993 542.467C80.5993 544.376 79.8407 546.208 78.4903 547.558C77.14 548.908 75.3086 549.667 73.3989 549.667Z" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<text id="temperature-hour-1" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="47.1973" y="589.848">22&#xb0;</tspan></text>
+</g>
+<g id="Frame 15_2">
+<text id="hour-2" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="145.344" y="481.848">15:00</tspan></text>
+<path id="icon-hour-2" d="M183.666 501.667V506.467M166.697 508.699L170.081 512.083M202.867 525.667H207.667M200.634 508.699L197.25 512.083M193.139 527.227C193.434 525.437 193.217 523.601 192.512 521.93C191.807 520.26 190.643 518.823 189.155 517.786C187.667 516.75 185.915 516.156 184.104 516.073C182.292 515.99 180.494 516.423 178.918 517.319M186.066 549.667H171.665C169.394 549.666 167.17 549.022 165.252 547.808C163.333 546.594 161.798 544.861 160.825 542.809C159.852 540.758 159.48 538.472 159.754 536.219C160.028 533.965 160.936 531.835 162.373 530.076C163.809 528.318 165.714 527.003 167.868 526.284C170.022 525.565 172.336 525.472 174.54 526.016C176.745 526.559 178.75 527.717 180.323 529.354C181.895 530.992 182.971 533.042 183.426 535.267H186.066C187.975 535.267 189.807 536.025 191.157 537.375C192.507 538.726 193.266 540.557 193.266 542.467C193.266 544.376 192.507 546.208 191.157 547.558C189.807 548.908 187.975 549.667 186.066 549.667Z" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<text id="temperature-hour-2" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="159.864" y="589.848">22&#xb0;</tspan></text>
+</g>
+<g id="Frame 16_3">
+<text id="hour-3" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="257.792" y="481.848">16:00</tspan></text>
+<path id="icon-hour-3" d="M296.332 501.667V506.467M279.362 508.699L282.747 512.083M315.533 525.667H320.333M313.301 508.699L309.917 512.083M305.805 527.227C306.1 525.437 305.883 523.601 305.178 521.93C304.473 520.26 303.309 518.823 301.821 517.786C300.333 516.75 298.582 516.156 296.77 516.073C294.958 515.99 293.16 516.423 291.584 517.319M274.73 544.867C273.651 543.427 272.91 541.763 272.561 539.998C272.212 538.234 272.265 536.413 272.714 534.671C273.164 532.929 274 531.311 275.16 529.935C276.319 528.56 277.774 527.463 279.414 526.726C281.055 525.988 282.841 525.629 284.64 525.675C286.438 525.721 288.203 526.17 289.805 526.99C291.406 527.811 292.802 528.98 293.891 530.413C294.979 531.845 295.731 533.504 296.092 535.267H298.732C300.192 535.264 301.619 535.706 302.822 536.534C304.025 537.361 304.949 538.535 305.469 539.899C305.99 541.263 306.084 542.754 305.738 544.173C305.392 545.591 304.623 546.871 303.532 547.843M293.931 544.867V549.667M284.331 542.467V547.267" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<text id="temperature-hour-3" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="272.531" y="589.848">22&#xb0;</tspan></text>
+</g>
+<g id="Frame 17_3">
+<text id="hour-4" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="371.799" y="481.848">17:00</tspan></text>
+<path id="icon-hour-4" d="M409 501.667V506.467M409 544.867V549.667M392.032 508.699L395.416 512.083M422.584 539.251L425.968 542.635M385 525.667H389.8M428.2 525.667H433M395.416 539.251L392.032 542.635M425.968 508.699L422.584 512.083M418.6 525.667C418.6 530.969 414.302 535.267 409 535.267C403.698 535.267 399.4 530.969 399.4 525.667C399.4 520.365 403.698 516.067 409 516.067C414.302 516.067 418.6 520.365 418.6 525.667Z" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<text id="temperature-hour-4" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="385.197" y="589.848">22&#xb0;</tspan></text>
+</g>
+</g>
+<g id="Frame 25">
+<rect x="32.75" y="622.083" width="414.5" height="1.5" stroke="black" stroke-width="1.5"/>
+</g>
+<g id="Weather">
+<g id="Frame 6">
+<g id="Frame 3">
+<text id="day-forecast-1" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="32" y="676.182">Thu</tspan></text>
+<path id="icon-forecast-1" d="M121.999 652V654.8M112.101 656.102L114.075 658.076M133.2 666H136M131.898 656.102L129.924 658.076M127.525 666.91C127.698 665.866 127.571 664.795 127.16 663.821C126.748 662.846 126.069 662.008 125.201 661.403C124.333 660.798 123.312 660.452 122.255 660.404C121.198 660.355 120.149 660.608 119.23 661.131M123.399 680H114.999C113.674 680 112.377 679.624 111.258 678.916C110.138 678.208 109.243 677.196 108.675 676C108.108 674.803 107.891 673.47 108.051 672.155C108.211 670.841 108.741 669.598 109.578 668.572C110.416 667.546 111.528 666.779 112.784 666.36C114.041 665.941 115.39 665.886 116.676 666.204C117.962 666.521 119.132 667.196 120.049 668.151C120.967 669.106 121.594 670.302 121.859 671.6H123.399C124.513 671.6 125.582 672.042 126.369 672.83C127.157 673.618 127.6 674.686 127.6 675.8C127.6 676.914 127.157 677.982 126.369 678.77C125.582 679.558 124.513 680 123.399 680Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<text id="high-low-forecast-1" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="152" y="676.182">-20&#xb0;/-10&#xb0;</tspan></text>
+</g>
+<g id="Frame 6_2">
+<text id="day-forecast-2" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="32" y="720.182">Fri</tspan></text>
+<path id="icon-forecast-2" d="M121.999 696V698.8M112.101 700.102L114.075 702.076M133.2 710H136M131.898 700.102L129.924 702.076M127.525 710.91C127.698 709.866 127.571 708.795 127.16 707.821C126.748 706.846 126.069 706.008 125.201 705.403C124.333 704.798 123.312 704.452 122.255 704.404C121.198 704.355 120.149 704.608 119.23 705.131M123.399 724H114.999C113.674 724 112.377 723.624 111.258 722.916C110.138 722.208 109.243 721.196 108.675 720C108.108 718.803 107.891 717.47 108.051 716.155C108.211 714.841 108.741 713.598 109.578 712.572C110.416 711.546 111.528 710.779 112.784 710.36C114.041 709.941 115.39 709.886 116.676 710.204C117.962 710.521 119.132 711.196 120.049 712.151C120.967 713.106 121.594 714.302 121.859 715.6H123.399C124.513 715.6 125.582 716.042 126.369 716.83C127.157 717.618 127.6 718.686 127.6 719.8C127.6 720.914 127.157 721.982 126.369 722.77C125.582 723.558 124.513 724 123.399 724Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<text id="high-low-forecast-2" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="152" y="720.182">3&#xb0;/8&#xb0;</tspan></text>
+</g>
+<g id="Frame 7">
+<text id="day-forecast-3" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="32" y="764.182">Sat</tspan></text>
+<path id="icon-forecast-3" d="M121.999 740V742.8M112.101 744.102L114.075 746.076M133.2 754H136M131.898 744.102L129.924 746.076M127.525 754.91C127.698 753.866 127.571 752.795 127.16 751.821C126.748 750.846 126.069 750.008 125.201 749.403C124.333 748.798 123.312 748.452 122.255 748.404C121.198 748.355 120.149 748.608 119.23 749.131M123.399 768H114.999C113.674 768 112.377 767.624 111.258 766.916C110.138 766.208 109.243 765.196 108.675 764C108.108 762.803 107.891 761.47 108.051 760.155C108.211 758.841 108.741 757.598 109.578 756.572C110.416 755.546 111.528 754.779 112.784 754.36C114.041 753.941 115.39 753.886 116.676 754.204C117.962 754.521 119.132 755.196 120.049 756.151C120.967 757.106 121.594 758.302 121.859 759.6H123.399C124.513 759.6 125.582 760.042 126.369 760.83C127.157 761.618 127.6 762.686 127.6 763.8C127.6 764.914 127.157 765.982 126.369 766.77C125.582 767.558 124.513 768 123.399 768Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<text id="high-low-forecast-3" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="152" y="764.182">19&#xb0;/12&#xb0;</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</svg>
