@@ -3,7 +3,7 @@
 ## 0.2.0
 
 - Add vertical layout option
-- Increase font and icon sizes
+- Increase readability
 
 ## 0.1.0
 

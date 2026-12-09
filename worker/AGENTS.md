@@ -2,7 +2,7 @@
 
 ## Editing rules
 
-- Follow the repository-level `AGENTS.md`: consult the user before implementing changes, keep approved diffs minimal, preserve existing formatting, and never edit SVG files. If an SVG change is needed, explain it and let the user make it in Figma.
+- Follow the repository-level `AGENTS.md`: keep diffs minimal, preserve existing formatting, and never edit SVG files. When the user asks a question, answer without making unrequested repository changes. If an SVG change is needed, explain it and let the user make it in Figma.
 
 STOP. Your knowledge of Cloudflare Workers APIs and limits may be outdated. Always retrieve current documentation before any Workers, KV, R2, D1, Durable Objects, Queues, Vectorize, AI, or Agents SDK task.
 
@@ -15,11 +15,11 @@ For all limits and quotas, retrieve from the product's `/platform/limits/` page.
 
 ## Commands
 
-| Command | Purpose |
-|---------|---------|
-| `npx wrangler dev` | Local development |
-| `npx wrangler deploy` | Deploy to Cloudflare |
-| `npx wrangler types` | Generate TypeScript types |
+| Command               | Purpose                   |
+| --------------------- | ------------------------- |
+| `npx wrangler dev`    | Local development         |
+| `npx wrangler deploy` | Deploy to Cloudflare      |
+| `npx wrangler types`  | Generate TypeScript types |
 
 Run `wrangler types` after changing bindings in wrangler.jsonc.
 
@@ -29,16 +29,16 @@ When running `npx wrangler dev`, a Local Explorer API is available for inspectin
 
 Key endpoints (relative to the dev server URL):
 
-| Endpoint | Description |
-|----------|-------------|
-| `GET /cdn-cgi/local/explorer/api/local/workers` | List local Workers and their bindings |
-| `GET /cdn-cgi/local/explorer/api/storage/kv/namespaces` | List KV namespaces |
-| `GET /cdn-cgi/local/explorer/api/d1/database` | List D1 databases |
-| `GET /cdn-cgi/local/explorer/api/r2/buckets` | List R2 buckets |
-| `GET /cdn-cgi/local/explorer/api/workers/durable_objects/namespaces` | List Durable Object namespaces |
-| `GET /cdn-cgi/local/explorer/api/workflows` | List Workflows |
-| `POST /cdn-cgi/local/explorer/api/local/observability/query` | Run a read-only SQL query (SELECT/WITH only) over captured request traces and console logs. Tables: `spans`, `logs` (read attributes via `json(attributes)`). Example: `curl -X POST <base>/cdn-cgi/local/explorer/api/local/observability/query -H 'Content-Type: application/json' -d '{"sql":"SELECT service, name, outcome, duration_ms FROM spans WHERE parent_id IS NULL LIMIT 20"}'` |
-| `POST /cdn-cgi/local/explorer/api/local/observability/clear` | Clear all captured traces and logs |
+| Endpoint                                                             | Description                                                                                                                                                                                                                                                                                                                                                                                 |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /cdn-cgi/local/explorer/api/local/workers`                      | List local Workers and their bindings                                                                                                                                                                                                                                                                                                                                                       |
+| `GET /cdn-cgi/local/explorer/api/storage/kv/namespaces`              | List KV namespaces                                                                                                                                                                                                                                                                                                                                                                          |
+| `GET /cdn-cgi/local/explorer/api/d1/database`                        | List D1 databases                                                                                                                                                                                                                                                                                                                                                                           |
+| `GET /cdn-cgi/local/explorer/api/r2/buckets`                         | List R2 buckets                                                                                                                                                                                                                                                                                                                                                                             |
+| `GET /cdn-cgi/local/explorer/api/workers/durable_objects/namespaces` | List Durable Object namespaces                                                                                                                                                                                                                                                                                                                                                              |
+| `GET /cdn-cgi/local/explorer/api/workflows`                          | List Workflows                                                                                                                                                                                                                                                                                                                                                                              |
+| `POST /cdn-cgi/local/explorer/api/local/observability/query`         | Run a read-only SQL query (SELECT/WITH only) over captured request traces and console logs. Tables: `spans`, `logs` (read attributes via `json(attributes)`). Example: `curl -X POST <base>/cdn-cgi/local/explorer/api/local/observability/query -H 'Content-Type: application/json' -d '{"sql":"SELECT service, name, outcome, duration_ms FROM spans WHERE parent_id IS NULL LIMIT 20"}'` |
+| `POST /cdn-cgi/local/explorer/api/local/observability/clear`         | Clear all captured traces and logs                                                                                                                                                                                                                                                                                                                                                          |
 
 If the routes above don't cover what you need, fetch the full OpenAPI schema (large - use only as a last resort): `GET /cdn-cgi/local/explorer/api`
 
