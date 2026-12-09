@@ -2,6 +2,8 @@
 
 Show current, local weather conditions and a three-day forecast on CrossPoint's sleep screen.
 
+New in v0.2.0: Vertical layout!
+
 ![Weather for CrossPoint running on an Xteink X4](./cover.jpg)
 
 ## Installation

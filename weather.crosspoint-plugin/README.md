@@ -2,6 +2,8 @@
 
 Show current, local weather conditions and a three-day forecast on CrossPoint's sleep screen.
 
+New in v0.2.0: Vertical layout!
+
 ## Set up
 
 In the CrossPoint web interface, open the Weather settings, search for a city,
